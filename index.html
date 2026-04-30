@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Future Tuition Centre</title>
+    <style>
+        :root {
+            --primary: #0d6e5e;
+            --primary-dark: #0a5548;
+            --primary-light: #e8f5f1;
+            --accent: #1e88e5;
+            --accent-dark: #1565c0;
+            --accent-light: #e3f0fb;
+            --white: #ffffff;
+            --gray-50: #f8fafb;
+            --gray-100: #f0f4f3;
+            --gray-200: #dde4e1;
+            --gray-300: #bcc4c1;
+            --gray-400: #8f9794;
+            --gray-600: #4a5552;
+            --gray-800: #1e2b28;
+            --gray-900: #111a18;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.10), 0 4px 10px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.04);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--gray-800);
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid transparent;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            padding: 0 24px;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+            border-bottom-color: var(--gray-200);
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #159b7e);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 24px;
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-dark);
+            background: var(--primary-light);
+        }
+
+        .nav-cta {
+            background: var(--accent) !important;
+            color: #fff !important;
+            font-weight: 600 !important;
+            padding: 10px 20px !important;
+            border-radius: 24px;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-dark) !important;
+            color: #fff !important;
+            box-shadow: var(--shadow-md);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--gray-800);
+            border-radius: 4px;
+            transition: all var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            background: linear-gradient(170deg, #f0faf7 0%, #e8f5f1 30%, #e3f0fb 100%);
+            padding: 80px 24px 90px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(13, 110, 94, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(30, 136, 229, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            letter-spacing: 0.3px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-dark);
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: rgba(13, 110, 94, 0.15);
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray-600);
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 28px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition);
+            letter-spacing: 0.2px;
+            font-family: var(--font);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(30, 136, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            box-shadow: 0 8px 24px rgba(30, 136, 229, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--primary-dark);
+            border: 2px solid var(--primary);
+            margin-left: 12px;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ============ SECTIONS ============ */
+        section {
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            color: var(--gray-400);
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ============ ABOUT ============ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .about-image-placeholder {
+            background: linear-gradient(135deg, #e8f5f1, #d0ebe3);
+            border-radius: var(--radius-xl);
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-placeholder .icon-large {
+            font-size: 6rem;
+            opacity: 0.5;
+        }
+
+        .about-image-placeholder::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            background: rgba(30, 136, 229, 0.08);
+            border-radius: 50%;
+        }
+
+        .about-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 14px;
+        }
+        .about-content p {
+            color: var(--gray-600);
+            margin-bottom: 20px;
+            font-size: 0.98rem;
+        }
+        .about-stats {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            font-weight: 500;
+        }
+
+        /* ============ COURSES ============ */
+        #courses {
+            background: var(--gray-50);
+        }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .course-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+        .course-card:hover::before {
+            opacity: 1;
+        }
+        .course-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+        .course-icon.math {
+            background: #e3f0fb;
+            color: #1e88e5;
+        }
+        .course-icon.sci {
+            background: #e8f5f1;
+            color: #0d6e5e;
+        }
+        .course-icon.eng {
+            background: #fff3e0;
+            color: #e67e22;
+        }
+        .course-icon.sst {
+            background: #f3e5f5;
+            color: #8e24aa;
+        }
+        .course-icon.cs {
+            background: #fce4ec;
+            color: #c62828;
+        }
+        .course-card h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+        .course-card .class-range {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .course-card p {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            margin-top: 8px;
+        }
+
+        /* ============ FEATURES ============ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
+        }
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 28px 22px;
+            text-align: center;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .feature-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+            transform: translateY(-4px);
+        }
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 14px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        .feature-card h4 {
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+        }
+
+        /* ============ ADMISSION ============ */
+        #admission {
+            background: linear-gradient(170deg, #f0faf7 0%, #e3f0fb 100%);
+        }
+        .form-wrapper {
+            max-width: 560px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px 36px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+        }
+        .form-wrapper h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-800);
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: var(--font);
+            transition: all var(--transition);
+            background: var(--gray-50);
+            color: var(--gray-900);
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(13, 110, 94, 0.08);
+            background: #fff;
+        }
+        .form-group textarea {
+            min-height: 90px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 28px;
+            cursor: pointer;
+            transition: all var(--transition);
+            letter-spacing: 0.3px;
+            font-family: var(--font);
+        }
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 8px 24px rgba(13, 110, 94, 0.3);
+            transform: translateY(-2px);
+        }
+        .form-success {
+            display: none;
+            text-align: center;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-top: 16px;
+            padding: 12px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+        }
+        .form-success.show {
+            display: block;
+        }
+
+        /* ============ CONTACT ============ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            font-size: 0.98rem;
+            color: var(--gray-600);
+        }
+        .contact-item .c-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            color: var(--primary-dark);
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25d366;
+            color: #fff;
+            padding: 13px 24px;
+            border-radius: 28px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all var(--transition);
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+            margin-top: 8px;
+        }
+        .whatsapp-btn:hover {
+            background: #1ebe5b;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+            transform: translateY(-2px);
+        }
+        .map-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            height: 300px;
+            background: var(--gray-100);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--gray-900);
+            color: #c5ccc9;
+            padding: 48px 24px 28px;
+        }
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 36px;
+            margin-bottom: 36px;
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+        .footer-col p,
+        .footer-col a {
+            font-size: 0.9rem;
+            color: #a0aaa6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 6px;
+            transition: color var(--transition);
+        }
+        .footer-col a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-top: 1px solid #2a3833;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6b7772;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .about-image-placeholder {
+                height: 240px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                padding: 100px 28px 40px;
+                gap: 6px;
+                box-shadow: var(--shadow-xl);
+                transition: right 0.35s ease;
+                z-index: 1000;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1.05rem;
+                padding: 12px 16px;
+                width: 100%;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .mobile-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: 999;
+            }
+            .mobile-overlay.active {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            section {
+                padding: 56px 16px;
+            }
+            .section-header h2 {
+                font-size: 1.7rem;
+            }
+            .form-wrapper {
+                padding: 28px 20px;
+            }
+            .courses-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+            .course-card {
+                padding: 20px 14px;
+            }
+            .course-card h4 {
+                font-size: 1rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon">&#127891;</span>
+                Bright Future
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#admission">Admission</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Enquire Now</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home">
+        <div class="hero-inner fade-in">
+            <span class="hero-badge">&#127775; Trusted by 500+ Students</span>
+            <h1>Best Coaching for <span>Your Bright Future</span></h1>
+            <p>Quality education for Class 5–12 with expert teachers, small batches, and a proven track record of success.</p>
+            <a href="#contact" class="btn btn-primary">Contact Now</a>
+            <a href="#courses" class="btn btn-outline">Explore Courses</a>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-placeholder fade-in">
+                    <span class="icon-large">&#127979;</span>
+                </div>
+                <div class="about-content fade-in">
+                    <span class="section-label">About Us</span>
+                    <h3>Your Partner in Academic Excellence</h3>
+                    <p>Bright Future Tuition Centre has been empowering students from Class 5 to 12 with high-quality, personalised coaching for over 8 years. Our dedicated team of experienced educators focuses on building strong fundamentals and critical thinking skills.</p>
+                    <p>We believe every student deserves individual attention. That's why we maintain small batch sizes and use modern teaching methods to make learning engaging and effective.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">8+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Expert Teachers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COURSES ==================== -->
+    <section id="courses">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Our Courses</span>
+                <h2>Subjects We Cover</h2>
+                <p>Comprehensive coaching for all major subjects from Class 5 to 12</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card fade-in">
+                    <div class="course-icon math">&#128290;</div>
+                    <h4>Mathematics</h4>
+                    <span class="class-range">Class 5 – 12</span>
+                    <p>Algebra, Geometry, Calculus &amp; more</p>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon sci">&#129514;</div>
+                    <h4>Science</h4>
+                    <span class="class-range">Class 5 – 12</span>
+                    <p>Physics, Chemistry, Biology</p>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon eng">&#128214;</div>
+                    <h4>English</h4>
+                    <span class="class-range">Class 5 – 12</span>
+                    <p>Grammar, Writing, Literature</p>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon sst">&#127757;</div>
+                    <h4>Social Studies</h4>
+                    <span class="class-range">Class 5 – 10</span>
+                    <p>History, Geography, Civics</p>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon cs">&#128187;</div>
+                    <h4>Computer Science</h4>
+                    <span class="class-range">Class 6 – 12</span>
+                    <p>Coding, IT, Applications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURES ==================== -->
+    <section id="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Why Choose Us</span>
+                <h2>What Makes Us Different</h2>
+                <p>We focus on quality over quantity in everything we do</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">&#127891;</div>
+                    <h4>Experienced Teachers</h4>
+                    <p>Qualified educators with deep subject expertise</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">&#128101;</div>
+                    <h4>Small Batch Size</h4>
+                    <p>Maximum 15 students per batch for better focus</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">&#128221;</div>
+                    <h4>Weekly Tests</h4>
+                    <p>Regular assessments to track progress</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">&#10084;&#65039;</div>
+                    <h4>Personal Attention</h4>
+                    <p>One-on-one doubt clearing sessions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADMISSION ==================== -->
+    <section id="admission">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Admission</span>
+                <h2>Enroll Now</h2>
+                <p>Fill in your details and we'll get back to you within 24 hours</p>
+            </div>
+            <div class="form-wrapper fade-in">
+                <h3>Student Registration</h3>
+                <form id="admissionForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" placeholder="Enter student's full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="class">Class *</label>
+                        <select id="class" required>
+                            <option value="">Select Class</option>
+                            <option value="5">Class 5</option>
+                            <option value="6">Class 6</option>
+                            <option value="7">Class 7</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message (Optional)</label>
+                        <textarea id="message" placeholder="Any specific requirements or queries..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Submit Registration</button>
+                </form>
+                <div class="form-success" id="formSuccess">&#10004;&#65039; Thank you! Your details have been submitted successfully. We'll contact you soon.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Get In Touch</span>
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Reach Out to Us</h3>
+                    <div class="contact-item">
+                        <span class="c-icon">&#128222;</span>
+                        <strong>+91 9101620936</strong>
+                    </div>
+                    <div class="contact-item">
+                        <span class="c-icon">&#128231;</span>
+                        info@brightfuturetuition.com
+                    </div>
+                    <div class="contact-item">
+                        <span class="c-icon">&#128205;</span>
+                        123, Learning Street, Near City Library, New Delhi – 110001
+                    </div>
+                    <a href="https://wa.me/919101620936?text=Hello%20Bright%20Future%20Tuition%20Centre%2C%20I%20would%20like%20to%20know%20more%20about%20your%20courses." target="_blank" rel="noopener" class="whatsapp-btn">
+                        &#128172; Chat on WhatsApp
+                    </a>
+                </div>
+                <div class="map-container fade-in">
+                    <!-- Google Maps embed (New Delhi area as placeholder) -->
+                    <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.5!2d77.2!3d28.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM2JzAwLjAiTiA3N8KwMTInMDAuMCJF!5e0!3m2!1sen!2sin!4v1690000000000"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Tuition Centre Location">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>&#127891; Bright Future Tuition Centre</h4>
+            <p>Empowering students for a brighter tomorrow. Quality coaching for Class 5–12 with a personal touch.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#admission">Admission</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Info</h4>
+            <p>&#128222; +91 9101620936</p>
+            <p>&#128231; info@brightfuturetuition.com</p>
+            <p>&#128205; New Delhi – 110001</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Bright Future Tuition Centre. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    // ============ STICKY NAVBAR SHADOW ============
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 15) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // ============ MOBILE MENU ============
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const allNavLinks = navLinks.querySelectorAll('a');
+
+    function openMenu() {
+        navLinks.classList.add('open');
+        hamburger.classList.add('active');
+        mobileOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('active');
+        mobileOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+        if (navLinks.classList.contains('open')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    mobileOverlay.addEventListener('click', closeMenu);
+
+    allNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinks.classList.contains('open')) {
+                closeMenu();
+            }
+        });
+    });
+
+    // ============ ACTIVE NAV LINK ON SCROLL ============
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        allNavLinks.forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === '#' + current) {
+                a.classList.add('active');
+            }
+        });
+        // Keep "Enquire Now" styled separately
+        const enquireLink = navLinks.querySelector('.nav-cta');
+        if (enquireLink) enquireLink.classList.remove('active');
+    });
+
+    // ============ ADMISSION FORM – SEND TO WHATSAPP ============
+    const form = document.getElementById('admissionForm');
+    const formSuccess = document.getElementById('formSuccess');
+    const whatsappNumber = '919101620936'; // Your WhatsApp number with country code
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Get form values
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const studentClass = document.getElementById('class').value;
+        const message = document.getElementById('message').value.trim() || 'No additional message';
+
+        // Build WhatsApp message
+        const text = `*New Admission Enquiry*%0A%0A` +
+                     `*Name:* ${name}%0A` +
+                     `*Phone:* ${phone}%0A` +
+                     `*Class:* ${studentClass}%0A` +
+                     `*Message:* ${message}`;
+
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${text}`;
+
+        // Open WhatsApp with the enquiry details
+        window.open(whatsappUrl, '_blank');
+
+        // Show success message and reset form
+        formSuccess.classList.add('show');
+        form.reset();
+
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+            formSuccess.classList.remove('show');
+        }, 5000);
+    });
+
+    // ============ FADE-IN ON SCROLL (Intersection Observer) ============
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observerOptions = {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Trigger hero fade-in immediately if visible
+    window.addEventListener('load', () => {
+        const heroFade = document.querySelector('.hero .fade-in');
+        if (heroFade && heroFade.getBoundingClientRect().top < window.innerHeight) {
+            heroFade.classList.add('visible');
+        }
+    });
+</script>
+</body>
+</html>
